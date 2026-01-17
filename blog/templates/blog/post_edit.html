@@ -1,0 +1,15 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+    <h2>New Article</h2>
+    <form method="POST" class="post-form">
+        {% csrf_token %}
+
+        <!-- Отрисовка полей вручную для контроля стилей (или просто form.as_p с CSS стилями для input) -->
+        <!-- Т.к. мы задали стили для input и textarea в CSS, form.as_p будет выглядеть хорошо -->
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">Save Article</button>
+    </form>
+{% endblock %}

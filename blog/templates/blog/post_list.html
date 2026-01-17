@@ -1,0 +1,27 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+    {% for post in posts %}
+        <article class="post">
+            <!-- Мета-данные: Дата и Автор -->
+            <div class="post-meta">
+                <span>{{ post.created_date|date:"d E Y"}} | Автор: {{ post.author.username }}</span>
+                |
+                <span>Автор: {{ post.author.username }}</span>
+            </div>
+
+            <!-- Заголовок-ссылка -->
+            <h2 class="post-title">
+                <a href="{% url 'post_detail' pk=post.pk %}">{{ post.title }}</a>
+            </h2>
+
+            <!-- Текст (обрезаем до 400 символов для превью) -->
+            <div class="post-content">
+                <p>{{ post.text|truncatechars:400|linebreaksbr }}</p>
+                <a href="{% url 'post_detail' pk=post.pk %}" style="font-family: Arial; font-size: 0.8rem; text-decoration: underline;">
+                    Читать далее &rarr;
+                </a>
+            </div>
+        </article>
+    {% endfor %}
+{% endblock %}

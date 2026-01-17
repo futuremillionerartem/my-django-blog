@@ -1,0 +1,36 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+    <article class="post">
+        <!-- Огромный заголовок -->
+        <h1 class="post-title" style="font-size: 2.8rem; margin-bottom: 10px;">{{ post.title }}</h1>
+
+        <!-- Мета-данные под заголовком -->
+        <div class="post-meta" style="margin-bottom: 30px; border-bottom: 1px solid #eee; padding-bottom: 20px;">
+            {% if post.published_date %}
+                {{ post.published_date }}
+            {% else %}
+                {{ post.created_date }}
+            {% endif %}
+
+        </div>
+
+        <!-- Текст статьи -->
+        <div class="post-content">
+            {{ post.text|linebreaksbr }}
+        </div>
+
+        <!-- Кнопки управления (Только для автора/админа) -->
+        {% if user.is_authenticated %}
+            <div class="actions">
+                <a class="btn" href="{% url 'post_edit' pk=post.pk %}">✎ Edit Post</a>
+                <a class="btn btn-danger" href="{% url 'post_remove' pk=post.pk %}"
+                   onclick="return confirm('Are you sure?')">✖ Delete</a>
+            </div>
+        {% endif %}
+    </article>
+
+    <div style="margin-top: 50px; text-align: center;">
+        <a href="{% url 'post_list' %}">&larr; Back to Front Page</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>The Django Journal</title>
+        <link rel="stylesheet" href="{% static 'css/blog.css' %}">
+        <!-- Мета-тег для корректного отображения на мобильных -->
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+    </head>
+    <body>
+        <div class="page-header">
+            <div class="container">
+                <!-- Логотип как название газеты -->
+                <a href="/" class="brand">The Django Journal</a>
+
+                <!-- Меню управления -->
+                <div class="top-menu">
+                    {% if user.is_authenticated %}
+                        <span>Привет, {{ user.username }}</span>
+                        <a href="{% url 'post_new' %}">+ New Post</a>
+
+                        <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit">Logout</button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'login' %}">Login</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="content container">
+            <div class="row">
+                <div class="col-md-12">
+                    {% block content %}
+                    {% endblock %}
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

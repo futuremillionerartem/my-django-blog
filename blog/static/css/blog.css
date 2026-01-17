@@ -1,0 +1,215 @@
+/* ИМПОРТ ШРИФТОВ: Playfair Display (Заголовки) и Lora (Текст) */
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;900&display=swap');
+
+/* 1. ОСНОВНЫЕ НАСТРОЙКИ СТРАНИЦЫ */
+body {
+    font-family: 'Lora', serif;
+    /* Цвет фона: очень светлый бежевый, как газетная бумага, а не слепящий белый */
+    background-color: #f9f9f7;
+    color: #222;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+a {
+    color: #222;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: #0274b6; /* WSJ Синий при наведении */
+}
+
+/* 2. КОНТЕЙНЕР (Самое важное для отступов) */
+.container {
+    max-width: 900px; /* Максимальная ширина колонки текста */
+    margin: 0 auto;   /* Центрируем колонку по середине экрана */
+
+    /* ВОТ ЗДЕСЬ МЫ ДЕЛАЕМ ОТСТУПЫ ОТ КРАЕВ */
+    padding: 0 60px;
+
+    background-color: #ffffff; /* Сама колонка будет белой, чтобы выделяться */
+    box-shadow: 0 0 15px rgba(0,0,0,0.05); /* Легкая тень, чтобы отделить "лист" от фона */
+    min-height: 10vh;
+}
+
+/* 3. АДАПТИВНОСТЬ (Для мобильных телефонов) */
+@media (max-width: 768px) {
+    .container {
+        /* На телефонах отступы поменьше, чтобы влез текст */
+        padding: 0 20px;
+    }
+    .post-title {
+        font-size: 1.8rem !important; /* Чуть уменьшаем заголовки на мобильном */
+    }
+}
+
+/* 4. ШАПКА САЙТА (HEADER) */
+.page-header {
+    text-align: center;
+    border-bottom: 4px double #e0e0e0; /* Двойная линия как в старых газетах */
+    padding-top: 40px;
+    padding-bottom: 20px;
+    margin-bottom: 40px;
+}
+
+/* Логотип */
+.brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px; /* Расстояние между буквами */
+    color: #000;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.brand:hover {
+    color: #333;
+}
+
+/* Верхнее меню */
+.top-menu {
+    font-family: Arial, sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #666;
+    letter-spacing: 1px;
+
+    border-top: 1px solid #eee; /* Тонкая линия над меню */
+    padding-top: 10px;
+
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.top-menu a, .top-menu button {
+    cursor: pointer;
+    font-weight: bold;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: inherit;
+    color: #666;
+    padding: 0;
+}
+
+.top-menu a:hover, .top-menu button:hover {
+    color: #000;
+    text-decoration: underline;
+}
+
+/* 5. ПОСТЫ (Статьи) */
+.post {
+    margin-bottom: 60px; /* Отступ между статьями */
+    padding-bottom: 40px;
+    border-bottom: 1px solid #dcdcdc; /* Линия-разделитель */
+}
+
+.post:last-child {
+    border-bottom: none;
+}
+
+/* Дата и Автор */
+.post-meta {
+    font-family: 'Arial', sans-serif;
+    font-size: 0.75rem;
+    color: #888;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+/* Заголовок статьи */
+.post-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+    line-height: 1.15;
+    font-weight: 700;
+}
+
+.post-title a {
+    color: #111;
+}
+
+.post-title a:hover {
+    color: #555;
+}
+
+/* Текст статьи */
+.post-content {
+    font-size: 1.15rem; /* Размер шрифта для удобного чтения */
+    color: #2a2a2a;
+    text-align: left; /* В вебе лучше читать по левому краю, чем justify */
+}
+
+/* 6. ФОРМЫ И КНОПКИ */
+.form-group {
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+input[type="text"],
+input[type="password"],
+textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ccc;
+    background-color: #fafafa;
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+textarea {
+    min-height: 300px;
+}
+
+/* Кнопки */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 1px solid #000;
+    background-color: #fff;
+    color: #000;
+    text-transform: uppercase;
+    font-family: Arial, sans-serif;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-right: 10px;
+}
+
+.btn:hover {
+    background-color: #000;
+    color: #fff;
+}
+
+.btn-danger {
+    border-color: #d9534f;
+    color: #d9534f;
+}
+
+.btn-danger:hover {
+    background-color: #d9534f;
+    color: white;
+}
